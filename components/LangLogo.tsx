@@ -11,7 +11,6 @@ const LangLogo = ({ url, classname, spanClassName }) => {
               width={30}
               height={30}
               alt={alt}
-              priority={true}
           />
       </span>
   )

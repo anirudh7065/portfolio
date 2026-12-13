@@ -38,10 +38,10 @@ export default async function Home() {
             View Resume
           </Link>
         </div>
-        <section className="flex md:flex-row flex-col justify-center items-center my-10  md:my-4 md:gap-3 gap-5">
+        <section className="flex md:flex-row flex-col justify-center items-center my-10  md:my-4 md:gap-3 gap-5 lg:w-150 flex-wrap">
       
             <h4 className="text-lg md:text-xl">Tech Stack :-</h4>
-            <figure className="grid grid-cols-3 grid-rows-3 md:flex gap-4 items-center justify-center  ">
+            <figure className="flex-wrap flex gap-4 items-center justify-center  ">
               {langs.map((item) => (
                 <LangLogo
                   key={item.name}

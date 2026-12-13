@@ -26,7 +26,7 @@ const page = async () => {
     <main>
       <h1 className="text-3xl text-center my-14 font-bold">My Marksheet</h1>
       <h2 className="text-sm text-center">
-        &#40; abbrevations of subjects are shown on hover &#41;
+        &#40; abbreviations of subjects are shown on hover &#41;
       </h2>
       <div className="flex flex-col justify-center items-center text-center md:w-2/4 md:mx-auto">
         {marksheet.map((item) => (
@@ -38,52 +38,52 @@ const page = async () => {
               <tr>
                 <th
                   rowSpan={2}
-                  className="border-[1px] border-purple-700 md:p-2"
+                  className="border border-purple-700 md:p-2"
                 >
                   Subjects
                 </th>
                 <th
                   rowSpan={2}
-                  className="border-[1px] border-purple-700 md:p-2"
+                  className="border border-purple-700 md:p-2"
                 >
                   Subject code
                 </th>
                 <th
                   colSpan={3}
-                  className="border-[1px] border-purple-700 md:p-2"
+                  className="border border-purple-700 md:p-2"
                 >
                   Marks
                 </th>
               </tr>
               <tr>
-                <th className="border-[1px] border-purple-700 md:p-2">
+                <th className="border border-purple-700 md:p-2">
                   Maximum
                 </th>
-                <th className="border-[1px] border-purple-700 md:p-2">
+                <th className="border border-purple-700 md:p-2">
                   Minimum
                 </th>
-                <th className="border-[1px] border-purple-700 md:p-2">
+                <th className="border border-purple-700 md:p-2">
                   obtained
                 </th>
               </tr>
               {item.subjects.map((subject) => (
                 <tr key={subject.code}>
                   <td
-                    className="border-[1px] border-purple-700 md:p-2"
+                    className="border border-purple-700 md:p-2"
                     title={subject.abbr}
                   >
                     {subject.name}
                   </td>
-                  <td className="border-[1px] border-purple-700 md:p-2">
+                  <td className="border border-purple-700 md:p-2">
                     {subject.code}
                   </td>
-                  <td className="border-[1px] border-purple-700 md:p-2">
+                  <td className="border border-purple-700 md:p-2">
                     {subject.max}
                   </td>
-                  <td className="border-[1px] border-purple-700 md:p-2">
+                  <td className="border border-purple-700 md:p-2">
                     {subject.min}
                   </td>
-                  <td className="border-[1px] border-purple-700 md:p-2">
+                  <td className="border border-purple-700 md:p-2">
                     {subject.obtained}
                   </td>
                 </tr>
@@ -92,35 +92,35 @@ const page = async () => {
               <tr>
                 <th
                   rowSpan={2}
-                  className="border-[1px] border-purple-700 md:p-2"
+                  className="border border-purple-700 md:p-2"
                 >
                   TOTAL
                 </th>
-                <th className="border-[1px] border-purple-700 md:p-2">
+                <th className="border border-purple-700 md:p-2">
                   MAX Marks
                 </th>
-                <th className="border-[1px] border-purple-700 md:p-2">
+                <th className="border border-purple-700 md:p-2">
                   MIN Marks
                 </th>
-                <th className="border-[1px] border-purple-700 md:p-2">
+                <th className="border border-purple-700 md:p-2">
                   OBT Marks
                 </th>
-                <th className="border-[1px] border-purple-700 md:p-2">
+                <th className="border border-purple-700 md:p-2">
                   RESULT
                 </th>
               </tr>
               <tr>
-                <td className="border-[1px] border-purple-700 md:p-2">
+                <td className="border border-purple-700 md:p-2">
                   {item.total_max}
                 </td>
-                <td className="border-[1px] border-purple-700 md:p-2">
+                <td className="border border-purple-700 md:p-2">
                   {item.total_min}
                 </td>
-                <td className="border-[1px] border-purple-700 md:p-2">
+                <td className="border border-purple-700 md:p-2">
                   {item.total_obtained}
                 </td>
                 <td
-                  className="border-[1px] border-purple-700 md:p-2"
+                  className="border border-purple-700 md:p-2"
                   rowSpan={2}
                 >
                   {item.total_result}
@@ -128,16 +128,16 @@ const page = async () => {
               </tr>
 
               <tr>
-                <th className="border-[1px] border-purple-700 md:p-2">
+                <th className="border border-purple-700 md:p-2">
                   GRAND TOTAL
                 </th>
-                <td className="border-[1px] border-purple-700 md:p-2">
+                <td className="border border-purple-700 md:p-2">
                   {item.grand_total_max}
                 </td>
-                <td className="border-[1px] border-purple-700 md:p-2">
+                <td className="border border-purple-700 md:p-2">
                   {item.grand_total_min}
                 </td>
-                <td className="border-[1px] border-purple-700 md:p-2">
+                <td className="border border-purple-700 md:p-2">
                   {item.grand_total_obtained}
                 </td>
               </tr>
