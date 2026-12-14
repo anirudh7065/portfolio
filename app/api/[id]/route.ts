@@ -1,8 +1,8 @@
-// app/api/[id]/route.ts 
+// app/api/[id]/route.ts
 import { NextResponse } from "next/server";
 import { supabaseServer } from "@/lib/supabase";
+import { PORTFOLIO_TABLES, type PortfolioTable } from "@/lib/fetchdata";
 import { PostgrestError } from "@supabase/supabase-js";
-
 
 type Params = Promise<{ id: string }>;
 
@@ -12,22 +12,11 @@ export async function GET(
 ) {
   const auth = request.headers.get("authorization");
   if (auth !== process.env.API_AUTH_KEY) {
-    console.log(auth)
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
-  const params = await context.params;
-  const { id } = params;
-  const validIds = [
-    "certificates",
-    "projects",
-    "contacts",
-    "languages",
-    "navigations",
-    "socials",
-    "semesters",
-  ] as const;
 
-  if (!validIds.includes(id as (typeof validIds)[number])) {
+  const { id } = await context.params;
+  if (!PORTFOLIO_TABLES.includes(id as PortfolioTable)) {
     return NextResponse.json({ error: "Invalid ID" }, { status: 400 });
   }
 
@@ -37,14 +26,11 @@ export async function GET(
   if (error) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
-  
 
   return NextResponse.json(data, {
     status: 200,
     headers: {
-      // Cache for 24 hours, allow stale while revalidating for 1 minute
       "Cache-Control": "public, max-age=86400, stale-while-revalidate=60",
-      // Optional, for security best practices
       "X-Content-Type-Options": "nosniff",
       "X-Frame-Options": "DENY",
     },

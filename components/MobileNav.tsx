@@ -1,9 +1,9 @@
 "use client";
 import Link from "next/link";
 import Image from "next/image";
-import { useFetchData } from "@/app/hooks/useFetchData";
 import { usePathname } from "next/navigation";
 import ThemeToggle from "./toggletheme";
+import type { Navigation } from "./Navbar";
 import {
   Sheet,
   SheetClose,
@@ -13,12 +13,7 @@ import {
   SheetTitle
 } from "@/components/ui/sheet";
 
-type Navigation = {
-  name: string;
-  url: string;
-};
-const MobileNav = () => {
-  const { data: navs = [] } = useFetchData<Navigation[]>("/api/navigations");
+const MobileNav = ({ navs = [] }: { navs?: Navigation[] }) => {
   const path = usePathname();
   return (
     <nav className="flex justify-between items-center p-4 md:hidden">
@@ -26,7 +21,7 @@ const MobileNav = () => {
         <Sheet>
           <SheetTrigger asChild>
             <Image
-              src="./icons/hamburger.svg"
+              src="/icons/hamburger.svg"
               width={30}
               height={30}
               alt="hamburger icon"
@@ -45,7 +40,7 @@ const MobileNav = () => {
                     <span className="text-3xl text-white">V</span>
                 </div>
                 <h2 className="text-3xl text-white  font-bold ">
-                  Porfolio
+                  Portfolio
                 </h2>
               </figure>
             </SheetTitle>
@@ -62,7 +57,7 @@ const MobileNav = () => {
                   }`}
                 >
                   <Link
-                    href={"." + item.url}
+                    href={item.url}
                     className={`text-xl cursor-pointer text-white font-semibold `}
                     key={item.name}
                   >
@@ -70,7 +65,7 @@ const MobileNav = () => {
                   </Link>
                 </SheetClose>
               ))}
-              <SheetClose>
+              <SheetClose asChild>
                 <Link
                   href="/resume/resume.pdf"
                   target="_blank"
@@ -88,7 +83,7 @@ const MobileNav = () => {
       </section>
       <figure className="flex justify-center items-center gap-2 md:hidden">
         <div className="px-2 py-1 border-3 rounded-full dark:border-dark-2 border-dark-2">
-          <Link href={"./"} className="">
+          <Link href="/" className="">
             <span className="text-sm dark:text-white text-dark-1 ">A</span>
             <span className="text-sm dark:text-white  text-dark-2">V</span>
           </Link>

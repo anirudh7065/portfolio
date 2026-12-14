@@ -1,24 +1,18 @@
-import CertificateCarousel from "@/components/CertificateCarousel";
-import { fetchData } from "@/lib/fetchdata";
+import type { Metadata } from "next";
+import CertificatesSection from "@/components/CertificatesSection";
 
-export const metadata = {
-  title: "Certificate",
-  description: "Certificate page of my portfolio",
+export const revalidate = 86400;
+
+export const metadata: Metadata = {
+  title: "Certificates",
+  description: "Certificates earned by Abhishek Valsan",
 };
-type Certificate = {
-  id: number;
-  src: string;
-  alt: string;
-}
-const Certificate = async() => {
-  const certificates =  await fetchData<Certificate[]>("/api/certificates");
+
+const Certificate = () => {
   return (
-    <div className="flex flex-col items-center md:mx-0 mx-3 pb-10 w-[99vw] overflow-auto scrollbar-none">
-      <h1 className="text-4xl text-center dark:text-[#FFF15C] font-bold my-4">
-        Certificates
-      </h1>
-      <CertificateCarousel certificates={certificates}  />
-    </div>
+    <main>
+      <CertificatesSection />
+    </main>
   );
 };
 

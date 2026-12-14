@@ -1,10 +1,11 @@
-import Image from 'next/image';
+import Image from "next/image";
+import { cn } from "@/lib/utils";
 
-const Loader = () => {
+const Loader = ({ className = "h-screen w-full" }: { className?: string }) => {
   return (
-    <div className="flex justify-center items-center h-screen w-full">
+    <div className={cn("flex justify-center items-center", className)}>
       <Image
-        src="./loading-circle.svg"
+        src="/loading-circle.svg"
         alt="Loading..."
         width={50}
         height={50}

@@ -1,4 +1,15 @@
-import {fetchData} from "@/lib/fetchdata";
+import type { Metadata } from "next";
+import { fetchData } from "@/lib/fetchdata";
+
+export const revalidate = 86400;
+
+export const metadata: Metadata = {
+  title: "Marksheet",
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
 type Semester = {
   semester: string;
   subjects: Subject[];

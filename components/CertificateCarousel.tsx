@@ -62,12 +62,16 @@ const CertificateCarousel = ({
                     transform: `translateX(-${current * 100}%)`,
                 }}
             >
-                {certificates.map((cert) => (
+                {certificates.map((cert, index) => (
                     <div
                         key={cert.id}
                         className="w-full shrink-0 flex justify-center"
                     >
-                        <CertificateCard src={cert.src} alt={cert.alt} />
+                        <CertificateCard
+                            src={cert.src}
+                            alt={cert.alt}
+                            priority={index === 0}
+                        />
                     </div>
                 ))}
             </div>

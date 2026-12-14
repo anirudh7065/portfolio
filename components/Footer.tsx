@@ -11,7 +11,7 @@ const Footer = async() => {
   const socials = await fetchData<Social[]>("/api/socials");
   return (
     <footer className="bg-dark-2 dark:bg-dark-1 text-white  gap-3 justify-center flex items-center w-full h-7.5 fixed bottom-0 z-0 select-none">
-      <span>Made by Abhishek valsan</span>
+      <span>Made by Abhishek Valsan</span>
       <div className="social flex">
         {socials.map((item) => (
           <span key={item.name}>
